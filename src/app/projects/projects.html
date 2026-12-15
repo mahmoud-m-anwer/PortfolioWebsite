@@ -1,68 +1,25 @@
-<section class="py-5 bg-light">
-  <div class="container">
-    <h2 class="text-center mb-5">Projects</h2>
-    <div class="row g-4">
+<section class="page-shell" style="padding-block: 3.5rem 4.5rem;">
+  <h1 class="section-heading">Projects Archive</h1>
+  <p class="section-lead">
+    All software engineering, full-stack web, Windows .NET desktop, Android, and embedded systems projects hosted on GitHub.
+  </p>
 
-      <!-- Project 1 -->
-      <div class="col-md-4">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">Clinic Management System</h5>
-            <p class="card-text">ASP.NET Core MVC &amp; Entity Framework Core web app managing departments, doctors, patients, and treatments with SQL Server.</p>
-          </div>
-        </div>
-      </div>
+  <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+    @for (filter of filters; track filter.id) {
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="selectedCategory() === filter.id"
+        (click)="setCategory(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
 
-      <!-- Project 2 -->
-      <div class="col-md-4">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">CineVerse Web App</h5>
-            <p class="card-text">Angular 20 &amp; TypeScript movie/TV discovery platform powered by TMDB API with search, filtering, and favorites.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="col-md-4">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">SkillAble Career Platform</h5>
-            <p class="card-text">Collaborative web platform aggregating courses and career empowerment tools with React and Python APIs.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 4 -->
-      <div class="col-md-4">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">Encrypto Android App</h5>
-            <p class="card-text">Native Android Java app implementing Caesar, Vigen&egrave;re, and Substitution ciphers with encryption, decryption, and breaking.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 5 -->
-      <div class="col-md-4">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">Arduino Bluetooth Smart Car</h5>
-            <p class="card-text">Arduino-controlled robotic car driven wirelessly via Bluetooth UART commands and PWM speed control.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 6 -->
-      <div class="col-md-4">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">RPM Measurement Device</h5>
-            <p class="card-text">PIC16F877A Embedded C system measuring motor RPM/RPS with external interrupts, PWM duty control, LCD, and UART.</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
+  <div class="projects-grid">
+    @for (project of filteredProjects(); track project.title) {
+      <app-project-card [project]="project" />
+    }
   </div>
 </section>

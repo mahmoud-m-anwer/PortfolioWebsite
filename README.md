@@ -1,23 +1,17 @@
 # Mahmoud Mohamed Anwer — Developer Portfolio
 
-A responsive personal portfolio website built with **Angular 20** and **Bootstrap** showcasing my background, technical stack, and software/embedded engineering projects.
+Personal software engineering portfolio built with **Angular 20** and standalone components, automatically deployed to **GitHub Pages**.
+
+**Live Site:** https://mahmoud20040.github.io/PortfolioWebsite/
 
 ---
 
-## Sections & Routes
+## Sections & Features
 
-- **Home (`/`):** Hero introduction and quick overview.
-- **About (`/about`):** Academic background at New Cairo Technological University and engineering focus.
-- **Projects (`/projects`):** Highlights across `.NET`, `Angular`, `Android Java`, and `Embedded Systems`.
-- **Skills (`/skills`):** Categorized backend, frontend, tooling, and embedded technologies.
-
----
-
-## Tech Stack
-
-- Angular `20.2` (Standalone Components & Routing)
-- TypeScript, HTML5, CSS3
-- Bootstrap 5 & `@ng-bootstrap/ng-bootstrap`
+- **Home (`/`):** Executive summary, developer spec overview, filterable projects grid, skills matrix, verified certifications timeline, and CV download.
+- **Projects (`/projects`):** Filterable archive across `.NET & Desktop`, `Web & Full-Stack`, and `Mobile & Embedded` repositories.
+- **Skills & Certifications (`/skills`):** Categorized stack and verified credentials from ITI, Don Bosco, Microsoft (MTA), and Oracle Academy.
+- **About (`/about`):** Academic background at New Cairo Technological University, relevant coursework, and contact links.
 
 ---
 
@@ -30,4 +24,4 @@ npm install
 npm start
 ```
 
-Navigate to `http://localhost:4200/`.
+Open `http://localhost:4200/`.

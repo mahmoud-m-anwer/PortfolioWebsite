@@ -1,6 +1,130 @@
-<header class="vh-100 d-flex align-items-center text-center bg-dark text-white">
-  <div class="container">
-    <h1 class="display-3 fw-bold">Hi, I'm Mahmoud Mohamed</h1>
-    <p class="lead"> Software Developer | Web & Embedded Systems</p>
+<section class="hero-section page-shell">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Available for Junior .NET &amp; Full-Stack Opportunities · {{ profile.location }}</span>
+      </div>
+
+      <h1 class="hero-title">{{ profile.fullName }}</h1>
+      <p class="hero-role">{{ profile.role }} — {{ profile.focus }}</p>
+      <p class="hero-summary">{{ profile.summary }}</p>
+
+      <div class="hero-cta-row">
+        <a class="btn-accent" href="#projects">Explore Projects</a>
+        <a class="btn-ghost" [href]="profile.cvFile" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+        <a class="btn-ghost" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn-ghost" [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+
+    <aside class="spec-card surface-card" aria-label="Developer profile summary">
+      <div class="spec-header">
+        <span class="spec-dot red"></span>
+        <span class="spec-dot amber"></span>
+        <span class="spec-dot green"></span>
+        <span class="spec-filename">developer-profile.json</span>
+      </div>
+      <div class="spec-body">
+        <div class="spec-row"><span class="k">education</span><span class="v">{{ profile.university }}</span></div>
+        <div class="spec-row"><span class="k">program</span><span class="v">ICT (Industry &amp; Energy Tech)</span></div>
+        <div class="spec-row"><span class="k">iti_dotnet</span><span class="v">144 hrs (C#, EF Core, ASP.NET MVC)</span></div>
+        <div class="spec-row"><span class="k">iti_mean</span><span class="v">60 hrs (Angular, Node, Express, MongoDB)</span></div>
+        <div class="spec-row"><span class="k">email</span><span class="v">{{ profile.email }}</span></div>
+        <div class="spec-row"><span class="k">phone</span><span class="v">{{ profile.phone }}</span></div>
+      </div>
+    </aside>
   </div>
-</header>
+</section>
+
+<section id="projects" class="section-block page-shell">
+  <h2 class="section-heading">Featured Engineering Projects</h2>
+  <p class="section-lead">
+    Production-minded coursework, full-stack web apps, Windows .NET 10 desktop tools, Android cryptography, and embedded hardware systems.
+  </p>
+
+  <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+    @for (filter of filters; track filter.id) {
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="selectedCategory() === filter.id"
+        (click)="setCategory(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+
+  <div class="projects-grid">
+    @for (project of filteredProjects(); track project.title) {
+      <app-project-card [project]="project" />
+    }
+  </div>
+</section>
+
+<section class="section-block page-shell">
+  <h2 class="section-heading">Technical Skills</h2>
+  <p class="section-lead">
+    Core technologies practiced across ITI full-stack tracks, desktop systems, mobile development, and microcontroller coursework.
+  </p>
+
+  <div class="skills-grid">
+    @for (group of skillGroups; track group.title) {
+      <div class="skill-card surface-card">
+        <h3 class="skill-title">{{ group.title }}</h3>
+        <p class="skill-sub">{{ group.subtitle }}</p>
+        <div class="skill-chips">
+          @for (item of group.items; track item) {
+            <span class="chip">{{ item }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section-block page-shell">
+  <h2 class="section-heading">Training &amp; Certifications</h2>
+  <p class="section-lead">
+    Verified intensive tracks and industry credentials across .NET, MEAN Stack, SQL Databases, and Java.
+  </p>
+
+  <div class="cert-list">
+    @for (cert of certifications; track cert.title) {
+      <article class="cert-card surface-card">
+        <div class="cert-header">
+          <div>
+            <h3 class="cert-title">{{ cert.title }}</h3>
+            <p class="cert-issuer">{{ cert.issuer }}</p>
+          </div>
+          <div class="cert-meta">
+            <span class="chip chip-accent">{{ cert.period }}</span>
+            <span class="chip chip-emerald">{{ cert.hoursOrGrade }}</span>
+          </div>
+        </div>
+        <div class="cert-modules">
+          @for (mod of cert.modules; track mod) {
+            <span class="chip">{{ mod }}</span>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section-block page-shell">
+  <div class="contact-banner surface-card">
+    <div>
+      <h2 class="section-heading">Let's Connect</h2>
+      <p class="section-lead" style="margin-bottom: 0;">
+        Looking for a dedicated Junior Software Developer (.NET / Angular) who ships clean code and learns fast.
+      </p>
+    </div>
+    <div class="hero-cta-row">
+      <a class="btn-accent" [href]="'mailto:' + profile.email">Email Me</a>
+      <a class="btn-ghost" [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn-ghost" [href]="profile.cvFile" target="_blank" rel="noopener noreferrer">Download CV</a>
+    </div>
+  </div>
+</section>

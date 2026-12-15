@@ -1,38 +1,30 @@
-<section class="py-5 bg-light">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold">About Me</h2>
-      <hr class="w-25 mx-auto text-primary" />
-      <p class="text-muted">
-        Get to know me better
-      </p>
+<section class="page-shell" style="padding-block: 3.5rem 4.5rem;">
+  <h1 class="section-heading">About Me</h1>
+  <p class="section-lead">{{ profile.role }} · {{ profile.focus }}</p>
+
+  <div class="surface-card" style="padding: 1.75rem; margin-bottom: 1.5rem;">
+    <h2 style="font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 0.85rem; color: var(--accent-primary);">
+      {{ profile.fullName }}
+    </h2>
+    @for (paragraph of profile.aboutParagraphs; track paragraph) {
+      <p style="color: var(--text-secondary); max-width: 72ch; margin: 0 0 0.9rem;">{{ paragraph }}</p>
+    }
+    <div style="display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.25rem;">
+      <a class="btn-accent" [href]="profile.cvFile" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+      <a class="btn-ghost" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      <a class="btn-ghost" [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn-ghost" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
     </div>
+  </div>
 
-    <div class="card shadow-lg border-0">
-      <div class="card-body p-5">
-        <h3 class="card-title mb-3 text-primary">Hi, I’m Mahmoud Mohamed Anwer 👋</h3>
-        <p class="lead mb-4">
-          A <strong>passionate Software Developer</strong> and a 
-          <strong>student at New Cairo Technological University</strong>.
-        </p>
-
-        <p class="mb-3">
-          As a university student, I am combining my academic studies with real-world 
-          projects in <strong>Web Development, Mobile Applications, and Embedded Systems</strong>. 
-          I enjoy building <em>creative</em>, <em>innovative</em>, and <em>impactful</em> applications 
-          that solve real-world problems.
-        </p>
-
-        <p class="mb-3">
-          Being a student gives me the chance to explore new technologies every day. 
-          I’m always eager to learn, improve, and apply modern techniques to my work.
-        </p>
-
-        <p class="mb-0">
-          <strong>My mission:</strong> To grow as a developer while finishing my studies, 
-          and to contribute to projects that make a difference.
-        </p>
-      </div>
+  <div class="surface-card" style="padding: 1.5rem;">
+    <h2 style="font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 0.25rem;">Education</h2>
+    <p style="color: var(--text-primary); font-weight: 600; margin: 0 0 0.2rem;">{{ profile.university }} — Cairo, Egypt</p>
+    <p style="color: var(--text-secondary); font-size: 0.92rem; margin: 0 0 1rem;">{{ profile.faculty }}</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+      @for (course of coursework; track course) {
+        <span class="chip">{{ course }}</span>
+      }
     </div>
   </div>
 </section>

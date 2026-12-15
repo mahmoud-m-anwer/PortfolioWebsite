@@ -1,13 +1,23 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { PROFILE_INFO } from '../data/portfolio.data';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterModule],   // 👈 لازم تضيف دي
+  imports: [RouterModule],
   templateUrl: './navbar.html',
   styleUrls: ['./navbar.css']
 })
 export class NavbarComponent {
-isCollapsed: any;
+  menuOpen = false;
+  profile = PROFILE_INFO;
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
 }

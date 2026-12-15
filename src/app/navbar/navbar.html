@@ -1,16 +1,33 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
-  <div class="container">
-    <a class="navbar-brand fw-bold" routerLink="/">Portfolio.dev</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
+<header class="site-header">
+  <nav class="nav-shell page-shell" aria-label="Main navigation">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Mahmoud Anwer</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="primary-nav"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/about" routerLinkActive="active">About</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/projects" routerLinkActive="active">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/skills" routerLinkActive="active">skills</a></li>
-      </ul>
+
+    <div id="primary-nav" class="nav-links" [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/projects" routerLinkActive="active" (click)="closeMenu()">Projects</a>
+      <a routerLink="/skills" routerLinkActive="active" (click)="closeMenu()">Skills &amp; Certs</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+
+      <div class="nav-actions">
+        <a class="nav-pill" [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill primary" [href]="profile.cvFile" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>

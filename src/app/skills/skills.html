@@ -1,38 +1,49 @@
-<section class="py-5 bg-light">
-  <div class="container">
-    <h2 class="text-center mb-5">My Skills</h2>
-    <div class="row g-4">
+<section class="page-shell" style="padding-block: 3.5rem 2.5rem;">
+  <h1 class="section-heading">Technical Skills</h1>
+  <p class="section-lead">
+    Technologies and fundamentals applied across backend services, frontend web apps, desktop tools, mobile apps, and embedded microcontrollers.
+  </p>
 
-      <!-- Core Stack -->
-      <div class="col-md-6">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">Backend &amp; Frontend</h5>
-            <ul>
-              <li>C#, ASP.NET Core MVC, Entity Framework Core, SQL Server</li>
-              <li>Angular, TypeScript, JavaScript, HTML5, CSS3, Bootstrap</li>
-              <li>MEAN Stack (MongoDB, Express.js, Angular, Node.js)</li>
-              <li>PHP, MySQL, Java (Android), Python</li>
-            </ul>
-          </div>
+  <div class="skills-grid">
+    @for (group of skillGroups; track group.title) {
+      <div class="surface-card" style="padding: 1.25rem;">
+        <h2 style="font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 0.25rem;">{{ group.title }}</h2>
+        <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0 0 0.9rem;">{{ group.subtitle }}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+          @for (item of group.items; track item) {
+            <span class="chip">{{ item }}</span>
+          }
         </div>
       </div>
+    }
+  </div>
+</section>
 
-      <!-- Embedded & Foundations -->
-      <div class="col-md-6">
-        <div class="card shadow h-100">
-          <div class="card-body">
-            <h5 class="card-title">Tools, CS &amp; Embedded</h5>
-            <ul>
-              <li>Git, GitHub, Visual Studio, VS Code, SQLite</li>
-              <li>OOP, Data Structures, Algorithms, Database Design</li>
-              <li>Arduino, PIC16F877A, Embedded C, UART/PWM</li>
-              <li>Linux, Networking (CCNA Fundamentals)</li>
-            </ul>
+<section class="section-block page-shell">
+  <h2 class="section-heading">Training &amp; Certifications</h2>
+  <p class="section-lead">
+    Completed certificates with verified hours and modules.
+  </p>
+
+  <div class="cert-list">
+    @for (cert of certifications; track cert.title) {
+      <article class="surface-card" style="padding: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1.08rem; margin: 0 0 0.25rem;">{{ cert.title }}</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0 0 0.85rem;">{{ cert.issuer }}</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <span class="chip chip-accent">{{ cert.period }}</span>
+            <span class="chip chip-emerald">{{ cert.hoursOrGrade }}</span>
           </div>
         </div>
-      </div>
-
-    </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+          @for (mod of cert.modules; track mod) {
+            <span class="chip">{{ mod }}</span>
+          }
+        </div>
+      </article>
+    }
   </div>
 </section>
