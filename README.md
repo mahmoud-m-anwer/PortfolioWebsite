@@ -2,7 +2,7 @@
 
 Personal software engineering portfolio built with **Angular 20** and standalone components, automatically deployed to **GitHub Pages**.
 
-**Live Site:** https://mahmoud20040.github.io/PortfolioWebsite/
+**Live Site:** https://mahmoud-m-anwer.github.io/PortfolioWebsite/
 
 ---
 
@@ -18,7 +18,7 @@ Personal software engineering portfolio built with **Angular 20** and standalone
 ## Running Locally
 
 ```bash
-git clone https://github.com/mahmoud20040/PortfolioWebsite.git
+git clone https://github.com/mahmoud-m-anwer/PortfolioWebsite.git
 cd PortfolioWebsite
 npm install
 npm start

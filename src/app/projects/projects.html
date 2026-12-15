@@ -1,7 +1,7 @@
 <section class="page-shell" style="padding-block: 3.5rem 4.5rem;">
-  <h1 class="section-heading">Projects Archive</h1>
+  <h1 class="section-heading">Projects &amp; Visual Gallery</h1>
   <p class="section-lead">
-    All software engineering, full-stack web, Windows .NET desktop, Android, and embedded systems projects hosted on GitHub.
+    All software engineering, full-stack web, Windows .NET desktop, Android, and embedded hardware projects—click any image to inspect full-size screenshots.
   </p>
 
   <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
@@ -19,7 +19,12 @@
 
   <div class="projects-grid">
     @for (project of filteredProjects(); track project.title) {
-      <app-project-card [project]="project" />
+      <app-project-card [project]="project" (preview)="openPreview($event)" />
     }
   </div>
 </section>
+
+<app-lightbox-modal
+  [project]="activePreviewProject()"
+  (close)="closePreview()"
+/>
