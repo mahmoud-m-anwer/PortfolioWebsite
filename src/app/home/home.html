@@ -28,19 +28,13 @@
     </div>
 
     <div class="hero-visual-frame surface-card">
-      <div class="hero-img-box img-outline">
-        <img
-          [src]="profile.heroImage"
-          alt="Software and embedded engineering workspace"
-          class="hero-img"
-          width="680"
-          height="382"
-        />
-        <div class="hero-floating-bar">
-          <span class="chip chip-accent">C# &amp; ASP.NET Core MVC</span>
-          <span class="chip chip-emerald">Angular 20</span>
-          <span class="chip">EF Core &amp; SQL Server</span>
-        </div>
+      <div class="hero-mosaic">
+        @for (item of profile.heroMosaic; track item.title) {
+          <div class="mosaic-tile img-outline">
+            <img [src]="item.src" [alt]="item.title" width="320" height="200" />
+            <span class="mosaic-lbl">{{ item.title }}</span>
+          </div>
+        }
       </div>
     </div>
   </div>

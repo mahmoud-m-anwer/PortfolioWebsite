@@ -8,6 +8,7 @@ export interface GalleryShot {
 
 export interface PortfolioProject {
   title: string;
+  statusBadge?: string;
   category: Exclude<ProjectCategory, 'all'>;
   categoryLabel: string;
   summary: string;
@@ -43,23 +44,29 @@ export const PROFILE_INFO = {
   focus: '.NET (ASP.NET Core MVC, EF Core, SQL Server) & Angular',
   location: 'Giza, Egypt',
   university: 'New Cairo Technological University',
-  faculty: 'Faculty of Industry & Energy Technology — ICT Program',
+  faculty: 'Faculty of Industry & Energy Technology — B.Tech in Information Technology (Software Technology)',
+  graduationClass: 'Class of 2026 · Grade: Very Good',
   email: 'mahmoud.m2022m@gmail.com',
   phone: '+20 100 577 3090',
   githubUrl: 'https://github.com/mahmoud-m-anwer',
   linkedinUrl: 'https://www.linkedin.com/in/mahmoud-mohamed-145816294',
   cvFile: 'Mahmoud_Mohamed_Anwer_CV.pdf',
-  heroImage: 'images/hero-desk.jpg',
   summary:
-    'Junior Software Developer and ICT engineering student trained across 200+ hours at ITI in .NET Web Development and the MEAN Stack. I build relational SQL Server web apps, Windows .NET 10 desktop tools, Angular SPAs, and hardware-integrated systems.',
+    'Junior Software Developer and 2026 B.Tech Graduate in Software Technology (Very Good) with 200+ hours of hands-on ITI training in .NET Web Development and the MEAN Stack. I build relational SQL Server web apps, Windows .NET 10 desktop tools, Angular SPAs, and hardware-integrated systems.',
   metrics: [
     { value: '200+', label: 'ITI Training Hours' },
     { value: '10', label: 'Public Repositories' },
     { value: '6', label: 'Verified Certificates' },
-    { value: '.NET 10', label: '& Angular 20 Stack' }
+    { value: 'Very Good', label: 'B.Tech 2026 Grade' }
+  ],
+  heroMosaic: [
+    { src: 'images/projects/phonebridge-real.jpg', title: 'NEXLINK (PhoneBridge) — Demo' },
+    { src: 'images/projects/sfo-home.jpg', title: 'Smart File Organizer (.NET 10)' },
+    { src: 'images/projects/cineverse-home.jpg', title: 'CineVerse (Angular 20)' },
+    { src: 'images/projects/skillable-home.jpg', title: 'SkillAble (React + FastAPI)' }
   ],
   aboutParagraphs: [
-    'I am an undergraduate ICT student at New Cairo Technological University combining academic foundations in algorithms, databases, operating systems, and embedded hardware with hands-on software engineering.',
+    'I am a 2026 Bachelor of Technology graduate in Information Technology (Software Technology Program) from New Cairo Technological University with an overall grade of Very Good, combining computer science foundations with practical software delivery.',
     'Across intensive Information Technology Institute (ITI) tracks in Web Development using .NET (144 hrs) and MEAN Stack Development (60 hrs), I have delivered relational SQL Server & SQLite applications, Angular SPAs, Android apps, and microcontroller prototypes.',
     'I focus on turning complex workflows into clean, reliable software—combining solid architectural fundamentals with modern AI workflow automation.'
   ]
@@ -93,6 +100,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { src: 'images/projects/sfo-home.jpg', caption: 'Smart File Organizer — Home Dashboard (Read-Only Safety Mode)', isRealCapture: true },
       { src: 'images/projects/sfo-organize.jpg', caption: 'Smart Organize — Rule-Based Preview & Approval Workflow', isRealCapture: true },
       { src: 'images/projects/sfo-cleanup.jpg', caption: 'Storage Cleanup — Safe Recycle Bin Inspection View', isRealCapture: true }
+    ]
+  },
+  {
+    title: 'NEXLINK (PhoneBridge)',
+    statusBadge: 'Demo · In Progress',
+    category: 'dotnet',
+    categoryLabel: '.NET 10 WPF + Android Kotlin',
+    summary:
+      'Local-first Android-to-Windows connectivity ecosystem (currently in Demo) with QR pairing, Mutual TLS 1.3 encryption, notifications, SMS, calls, and file transfers.',
+    highlights: [
+      '.NET 10 WPF MVVM desktop client paired with Jetpack Compose Android app',
+      'ECDSA P-256 certificate pinning, chunked TLS streaming & ADB/scrcpy studio'
+    ],
+    stack: ['.NET 10', 'WPF', 'Kotlin', 'Jetpack Compose', 'Mutual TLS 1.3', 'SQLite'],
+    repoUrl: 'https://github.com/mahmoud-m-anwer/PhoneBridge',
+    coverImage: 'images/projects/phonebridge-real.jpg',
+    visualTypeLabel: 'Real App Demo',
+    isRealScreenshot: true,
+    featured: true,
+    gallery: [
+      { src: 'images/projects/phonebridge-real.jpg', caption: 'NEXLINK PhoneBridge (Demo) — Real Command Center Desktop App UI', isRealCapture: true }
     ]
   },
   {
@@ -149,12 +177,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
     stack: ['C#', '.NET 10', 'ASP.NET Core MVC', 'EF Core', 'SQL Server', 'Bootstrap'],
     repoUrl: 'https://github.com/mahmoud-m-anwer/Clinic-Management-ASPNET-MVC',
-    coverImage: 'images/projects/clinic-mvc.jpg',
-    visualTypeLabel: 'UI Concept Preview',
-    isRealScreenshot: false,
+    coverImage: 'images/projects/clinic-doctors.jpg',
+    visualTypeLabel: 'Live App Screenshot',
+    isRealScreenshot: true,
     featured: true,
     gallery: [
-      { src: 'images/projects/clinic-mvc.jpg', caption: 'Clinic Management MVC — Departments, Doctors, Patients & Treatments Overview' }
+      { src: 'images/projects/clinic-doctors.jpg', caption: 'Clinic Management MVC — Live Doctors CRUD Table (ASP.NET Core MVC + LocalDB)', isRealCapture: true },
+      { src: 'images/projects/clinic-departments.jpg', caption: 'Clinic Management MVC — Departments Management View', isRealCapture: true },
+      { src: 'images/projects/clinic-home.jpg', caption: 'Clinic Management MVC — Home Navigation Dashboard', isRealCapture: true }
     ]
   },
   {
@@ -169,32 +199,33 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
     stack: ['C#', '.NET 10', 'EF Core', 'SQLite', 'Code-First Migrations'],
     repoUrl: 'https://github.com/mahmoud-m-anwer/Employee-Project-Management-EF',
-    coverImage: 'images/projects/employee-ef.jpg',
-    visualTypeLabel: 'Schema & Code View',
-    isRealScreenshot: false,
+    coverImage: 'images/projects/employee-ef-console.jpg',
+    visualTypeLabel: 'Live Console Run',
+    isRealScreenshot: true,
     featured: true,
     gallery: [
-      { src: 'images/projects/employee-ef.jpg', caption: 'EF Core Code-First Schema (1:N & M:N) and AppDbContext Configuration' }
+      { src: 'images/projects/employee-ef-console.jpg', caption: 'Employee & Project Management — Real dotnet run Interactive Session & SQLite Output', isRealCapture: true }
     ]
   },
   {
-    title: 'NEXLINK (PhoneBridge)',
-    category: 'dotnet',
-    categoryLabel: '.NET 10 WPF + Android Kotlin',
+    title: 'SkillAble Career Platform',
+    category: 'web',
+    categoryLabel: 'React + Python FastAPI',
     summary:
-      'Local-first Android-to-Windows connectivity ecosystem with QR pairing, Mutual TLS 1.3 encryption, notifications, SMS, calls, and chunked file transfers.',
+      'Collaborative inclusive career & course platform featuring Symbolic AI skill-matching, WCAG 2.1 accessibility tools, and bilingual RTL/LTR support.',
     highlights: [
-      '.NET 10 WPF MVVM desktop client paired with Jetpack Compose Android app',
-      'ECDSA P-256 certificate pinning, chunked TLS streaming & ADB/scrcpy studio'
+      'React 19 + Tailwind frontend integrated with Python FastAPI services',
+      'JWT + Argon2 auth, bilingual i18next & explainable job matching'
     ],
-    stack: ['.NET 10', 'WPF', 'Kotlin', 'Jetpack Compose', 'Mutual TLS 1.3', 'SQLite'],
-    repoUrl: 'https://github.com/mahmoud-m-anwer/PhoneBridge',
-    coverImage: 'images/projects/phonebridge.jpg',
-    visualTypeLabel: 'System Showcase',
-    isRealScreenshot: false,
-    featured: true,
+    stack: ['React 19', 'Tailwind CSS', 'Python', 'FastAPI', 'SQLAlchemy'],
+    repoUrl: 'https://github.com/Ahmed-Adham03/skillable-app',
+    coverImage: 'images/projects/skillable-home.jpg',
+    visualTypeLabel: 'Live App Screenshot',
+    isRealScreenshot: true,
     gallery: [
-      { src: 'images/projects/phonebridge.jpg', caption: 'NEXLINK PhoneBridge — Windows Desktop & Android Mutual TLS 1.3 Ecosystem' }
+      { src: 'images/projects/skillable-home.jpg', caption: 'SkillAble — Live React Home Interface & Accessibility Toolbar', isRealCapture: true },
+      { src: 'images/projects/skillable-careers.jpg', caption: 'SkillAble — Career Path Matching View', isRealCapture: true },
+      { src: 'images/projects/skillable-a11y.jpg', caption: 'SkillAble — Native WCAG Accessibility Features Page', isRealCapture: true }
     ]
   },
   {
@@ -216,27 +247,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     gallery: [
       { src: 'images/projects/emb-car-front.jpg', caption: 'Bluetooth Arduino Smart Car — Physical 2WD Chassis (Arduino Uno + L298N + HC-05)', isRealCapture: true },
       { src: 'images/projects/emb-proteus.jpg', caption: 'PIC16F877A Optical RPM/RPS Tachometer & PWM Motor Controller — Proteus Circuit Schematic', isRealCapture: true },
-      { src: 'images/projects/emb-motor.jpg', caption: 'Arduino DC Motor Speed Control Bench Prototype with 18650 Battery Pack', isRealCapture: true },
       { src: 'images/projects/emb-car-side.jpg', caption: 'Arduino Smart Car — Side Wiring & Motor Driver Assembly', isRealCapture: true }
-    ]
-  },
-  {
-    title: 'SkillAble Career Platform',
-    category: 'web',
-    categoryLabel: 'React + Python FastAPI',
-    summary:
-      'Collaborative inclusive career & course platform featuring Symbolic AI skill-matching, WCAG 2.1 accessibility tools, and bilingual RTL/LTR support.',
-    highlights: [
-      'React 19 + Tailwind frontend integrated with Python FastAPI services',
-      'JWT + Argon2 auth, bilingual i18next & explainable job matching'
-    ],
-    stack: ['React 19', 'Tailwind CSS', 'Python', 'FastAPI', 'SQLAlchemy'],
-    repoUrl: 'https://github.com/Ahmed-Adham03/skillable-app',
-    coverImage: 'images/projects/skillable.jpg',
-    visualTypeLabel: 'Platform Preview',
-    isRealScreenshot: false,
-    gallery: [
-      { src: 'images/projects/skillable.jpg', caption: 'SkillAble — AI Career Matching & Modular Course Discovery Interface' }
     ]
   },
   {
@@ -247,16 +258,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Native Android mobile application implementing classical Caesar, Vigenere, and Substitution ciphers with real-time encryption, decryption, and cipher breaking.',
     highlights: [
       'Dedicated encryption, decryption & brute-force cryptanalysis screens',
-      'Native Java Android SDK 33 interface with Material Components'
+      'Native Java Android SDK 33 interface built with XML layouts'
     ],
     stack: ['Java', 'Android SDK', 'Material Design', 'Cryptography'],
     repoUrl: 'https://github.com/mahmoud-m-anwer/Encrypto-Android',
-    coverImage: 'images/projects/encrypto.jpg',
-    visualTypeLabel: 'Mobile Showcase',
-    isRealScreenshot: false,
+    coverImage: 'images/projects/encrypto-screens.jpg',
+    visualTypeLabel: 'App XML Screens',
+    isRealScreenshot: true,
     gallery: [
-      { src: 'images/projects/encrypto.jpg', caption: 'Encrypto — Android Mobile Cryptography Showcase' },
-      { src: 'images/projects/encrypto-splash.jpg', caption: 'Encrypto — Original App Splash Identity Screen', isRealCapture: true }
+      { src: 'images/projects/encrypto-screens.jpg', caption: 'Encrypto — Android Screens Rendered Directly from Project XML & Drawables (Splash, MainActivity, Caesar Encryption)', isRealCapture: true },
+      { src: 'images/projects/encrypto-splash.jpg', caption: 'Encrypto — Original Splash Identity Screen', isRealCapture: true }
     ]
   }
 ];

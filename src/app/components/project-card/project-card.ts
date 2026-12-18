@@ -38,9 +38,17 @@ import { PortfolioProject } from '../../data/portfolio.data';
       <div class="card-body-inner">
         <div class="card-meta-row">
           <span class="chip chip-accent">{{ project.categoryLabel }}</span>
+          @if (project.statusBadge) {
+            <span class="chip chip-demo">{{ project.statusBadge }}</span>
+          }
         </div>
 
-        <h3 class="project-title">{{ project.title }}</h3>
+        <h3 class="project-title">
+          {{ project.title }}
+          @if (project.statusBadge) {
+            <span class="inline-demo">Demo</span>
+          }
+        </h3>
         <p class="project-summary">{{ project.summary }}</p>
 
         <ul class="project-highlights">
@@ -159,6 +167,28 @@ import { PortfolioProject } from '../../data/portfolio.data';
     }
     .card-meta-row {
       margin-bottom: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .chip-demo {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .inline-demo {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 0.4rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
     .project-title {
       font-family: var(--font-display);
